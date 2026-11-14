@@ -35,6 +35,17 @@ the active Wave program's process rather than guessing them in an issue.
 5. Ensure all tests pass
 6. Submit a pull request with a clear description of your changes
 
+### CI and review requirements
+
+- All CI checks on the pull request must pass, including the Python test
+  matrix, strict documentation build, and TypeScript tests.
+- A maintainer must approve the pull request before it is merged. Authors
+  cannot approve their own pull requests.
+- Maintainers handle merges to `master`; contributors should work through pull
+  requests rather than merging their own changes.
+- Keep each pull request focused on its issue and update tests and
+  documentation when behavior changes.
+
 ## Development Setup
 
 ### Prerequisites
