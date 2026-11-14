@@ -108,8 +108,10 @@ The `StellarConfig` class extends `Config` and provides:
 - Clear errors instead of a Testnet fallback when a custom endpoint is missing
 
 `is_known_network()` only identifies whether the configured name is one of the
-three presets; custom names are allowed. ConfigMate manages configuration only:
-it does not provide Stellar SDK functionality or test endpoint connectivity.
+three presets; custom names are allowed. ConfigMate does not provide Stellar
+SDK functionality or test endpoint connectivity. See the
+[SDK usage example](../examples/stellar.md) for using these configured URLs
+with the Stellar Python SDK.
 
 ## API Reference
 

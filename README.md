@@ -5,7 +5,8 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.7%20|%203.8%20|%203.9%20|%203.10%20|%203.11-blue)
 
-A simple, powerful configuration management library for Python applications.
+A Python configuration library with first-class Stellar Horizon and Soroban
+RPC endpoint settings, alongside general-purpose environment and file loading.
 
 [**Read the documentation**](https://kairo-solutions.github.io/configmate/)
 
@@ -20,31 +21,31 @@ A simple, powerful configuration management library for Python applications.
 
 ## For Stellar Python applications
 
-ConfigMate includes `StellarConfig` to give Stellar applications one place to
-manage their network, Horizon URL, and Soroban RPC URL. It provides matching
-endpoint defaults for Testnet, Mainnet, and Futurenet, reads overrides from
-`STELLAR_` environment variables, and accepts custom endpoints for hosted or
-local networks. This helps keep endpoint selection in application
-configuration instead of scattering URLs through code.
+Stellar applications commonly need to configure Horizon for account and
+transaction data and Soroban RPC for smart-contract operations. `StellarConfig`
+keeps both URLs together with the selected network: choosing Testnet, Mainnet,
+or Futurenet updates both built-in endpoint defaults, while each URL can be
+overridden independently through `STELLAR_` environment variables.
 
 ```python
 from configmate import StellarConfig
+from stellar_sdk import Server, SorobanServer
 
 config = StellarConfig()
 config.load_from_env()
 
-network = config.get("stellar.network")
-horizon_url = config.get_horizon_url()
-soroban_rpc_url = config.get_soroban_rpc_url()
+horizon = Server(config.get_horizon_url())
+soroban = SorobanServer(config.get_soroban_rpc_url())
 ```
 
 Set `STELLAR_NETWORK=mainnet` to select Mainnet defaults, or provide
-`STELLAR_HORIZON_URL` and `STELLAR_SOROBAN_RPC_URL` to override either endpoint.
-Custom network names (for example `local`) are supported, but they never inherit
-Testnet URLs: each endpoint getter raises `StellarEndpointError` unless you set
-the matching endpoint URL explicitly. ConfigMate manages these settings; it does not replace the Stellar SDK or check
-whether an endpoint is reachable. See the
-[Stellar configuration guide](https://kairo-solutions.github.io/configmate/configuration/stellar/).
+`STELLAR_HORIZON_URL` and `STELLAR_SOROBAN_RPC_URL` for hosted or local
+endpoints. Custom network names are accepted, but have no built-in endpoints;
+each endpoint your app uses must be configured explicitly or its getter raises
+`StellarEndpointError`. Install `stellar-sdk` separately; ConfigMate does not
+make requests or check endpoint connectivity. See the
+[Stellar configuration guide](https://kairo-solutions.github.io/configmate/configuration/stellar/)
+and [SDK usage example](https://kairo-solutions.github.io/configmate/examples/stellar/).
 
 The [`typescript/`](typescript/) directory also contains a small TypeScript
 companion for typed endpoint defaults and custom URL overrides. It is source in
@@ -63,17 +64,16 @@ We believe in:
 ## Installation
 
 The PyPI name `configmate` belongs to a different project. This project uses
-the distribution name `kairo-configmate`; its first PyPI release has not been
-published yet. To install the current source checkout:
-
-```bash
-pip install .
-```
-
-After the first release, install it from PyPI with:
+the distribution name `kairo-configmate`. Install it from PyPI with:
 
 ```bash
 pip install kairo-configmate
+```
+
+For development from a source checkout:
+
+```bash
+pip install .
 ```
 
 For YAML support, install the optional extra:

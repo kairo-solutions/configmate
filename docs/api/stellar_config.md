@@ -6,6 +6,20 @@ A configuration manager with Stellar-specific defaults and validation.
 
 For the full API, see the [source code](https://github.com/kairo-solutions/configmate/blob/master/configmate/stellar.py).
 
+## Defaults and environment
+
+The default network is `testnet`. The built-in endpoint pairs are:
+
+| Network | Horizon | Soroban RPC |
+| --- | --- | --- |
+| `testnet` | `https://horizon-testnet.stellar.org` | `https://soroban-testnet.stellar.org` |
+| `mainnet` | `https://horizon.stellar.org` | `https://soroban-rpc.stellar.org` |
+| `futurenet` | `https://horizon-futurenet.stellar.org` | `https://rpc-futurenet.stellar.org` |
+
+`load_from_env()` reads `STELLAR_NETWORK`, `STELLAR_HORIZON_URL`, and
+`STELLAR_SOROBAN_RPC_URL` by default. Overrides are independent. Custom
+networks have no built-in endpoints; configure each URL your application uses.
+
 ## Features
 
 - Defaults for `stellar.network` (testnet) and network-matched Horizon and
