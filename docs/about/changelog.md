@@ -4,10 +4,10 @@ For a detailed list of changes, please refer to the [git commit history](https:/
 
 ## Recent Changes
 
-- Added Stellar configuration support (StellarConfig class)
-- Updated documentation to include Stellar-specific usage
-- Added keywords for Stellar in pyproject.toml
-- Added tests for StellarConfig
+- Added `StellarConfig` defaults for matching Horizon and Soroban RPC
+  endpoints on Testnet, Mainnet, and Futurenet, with environment overrides.
+- Added a TypeScript helper for typed Stellar endpoint defaults and overrides.
+- Documented using configured endpoints with the Stellar Python SDK.
 
 ## All Changes
 

@@ -22,6 +22,18 @@ endpoint defaults together unless you explicitly set a custom URL. This keeps
 network selection in application configuration and avoids hard-coding endpoint
 URLs across Stellar application code.
 
+| Network | Horizon | Soroban RPC |
+| --- | --- | --- |
+| Testnet (default) | `https://horizon-testnet.stellar.org` | `https://soroban-testnet.stellar.org` |
+| Mainnet | `https://horizon.stellar.org` | `https://soroban-rpc.stellar.org` |
+| Futurenet | `https://horizon-futurenet.stellar.org` | `https://rpc-futurenet.stellar.org` |
+
+The network name and each endpoint can be configured independently. For a
+custom network, set both `STELLAR_HORIZON_URL` and
+`STELLAR_SOROBAN_RPC_URL`: custom names are accepted, but built-in endpoint
+defaults exist only for the three networks in the table. An endpoint override
+does not change when the network changes.
+
 ## Environment variables
 
 `load_from_env()` reads these variables by default:
@@ -46,8 +58,10 @@ The `StellarConfig` class extends `Config` and provides:
 - Support for custom network names and endpoint overrides
 
 `is_known_network()` only identifies whether the configured name is one of the
-three presets; custom names are allowed. ConfigMate manages configuration only:
-it does not provide Stellar SDK functionality or test endpoint connectivity.
+three presets; custom names are allowed. ConfigMate does not provide Stellar
+SDK functionality or test endpoint connectivity. See the
+[SDK usage example](../examples/stellar.md) for using these configured URLs
+with the Stellar Python SDK.
 
 ## API Reference
 

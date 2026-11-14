@@ -14,9 +14,12 @@ keys, and validates values without adding required runtime dependencies.
 ## Keep application settings clear and predictable
 
 Start with a small API, then add typed defaults, validation, and environment
-overrides as your application needs them.
+overrides as your application needs them. Stellar Python applications can use
+`StellarConfig` to keep Horizon and Soroban RPC endpoints aligned with the
+selected network.
 
 [Read the configuration guide](configuration/usage.md){ .md-button .md-button--primary }
+[Configure Stellar endpoints](configuration/stellar.md){ .md-button }
 [Browse the API](api/config.md){ .md-button }
 
 </div>

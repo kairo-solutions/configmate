@@ -1,23 +1,34 @@
-# StellarConfig Class
+# `StellarConfig`
 
-A configuration manager with Stellar-specific defaults and validation.
+`StellarConfig` extends `Config` with a network name and Horizon and Soroban
+RPC endpoint settings for Stellar applications. It configures values only; it
+does not make network requests or replace the Stellar SDK.
 
 ## API Reference
 
 For the full API, see the [source code](https://github.com/kairo-solutions/configmate/blob/master/configmate/stellar.py).
 
-## Features
+## Defaults and environment
 
-- Defaults for `stellar.network` (testnet) and `stellar.horizon_url` (based on network)
-- Automatic loading from environment variables with `STELLAR_` prefix
-- Validation for the network field
-- Helper methods like `get_horizon_url()` and `is_known_network()`
+The default network is `testnet`. The built-in endpoint pairs are:
+
+| Network | Horizon | Soroban RPC |
+| --- | --- | --- |
+| `testnet` | `https://horizon-testnet.stellar.org` | `https://soroban-testnet.stellar.org` |
+| `mainnet` | `https://horizon.stellar.org` | `https://soroban-rpc.stellar.org` |
+| `futurenet` | `https://horizon-futurenet.stellar.org` | `https://rpc-futurenet.stellar.org` |
+
+`load_from_env()` reads `STELLAR_NETWORK`, `STELLAR_HORIZON_URL`, and
+`STELLAR_SOROBAN_RPC_URL` by default. Endpoint overrides are independent and
+remain in effect if the network changes. Custom network names are accepted,
+but have no built-in endpoints; provide both endpoint URLs for a custom
+network.
 
 ## Methods
 
 ### `__init__()`
 
-Initialize Stellar configuration with defaults for network and horizon URL.
+Initialize with Testnet defaults for the network, Horizon, and Soroban RPC.
 
 ### `load_from_env(prefix='STELLAR_', lowercase_keys=True, separator='__')`
 
@@ -25,13 +36,20 @@ Load configuration from environment variables with a Stellar prefix.
 
 ### `get_horizon_url()`
 
-Get the horizon URL for the current network.
+Get the configured Horizon URL.
 
-Returns the horizon URL from configuration, or the default for the network if not set.
+Returns the Horizon URL from configuration, or its built-in default.
+
+### `get_soroban_rpc_url()`
+
+Get the configured Soroban RPC URL.
+
+Returns the Soroban RPC URL from configuration, or its built-in default.
 
 ### `is_known_network()`
 
-Check if the current network is a known network (testnet, mainnet, futurenet).
+Check if the current network is one of the built-in networks (Testnet,
+Mainnet, or Futurenet).
 
 Returns True if the network is known, False otherwise.
 
@@ -47,8 +65,9 @@ stellar_config = StellarConfig()
 # e.g., STELLAR_NETWORK=mainnet STELLAR_HORIZON_URL=https://custom.horizon.example
 stellar_config.load_from_env()
 
-# Get the horizon URL for the current network
+# Get both endpoints for the current network
 horizon_url = stellar_config.get_horizon_url()
+soroban_rpc_url = stellar_config.get_soroban_rpc_url()
 
 # Check if using a known network
 if stellar_config.is_known_network():
