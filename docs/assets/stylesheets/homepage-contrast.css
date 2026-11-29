@@ -4,6 +4,7 @@
   --home-light-blue: #b8d7f0;
   --home-panel: #edf5fc;
   --home-panel-strong: #e2effa;
+  --home-hero-bg: #dceeff;
   --home-paper: #f4f8fc;
   --home-gold: #e9b847;
   --home-gold-hover: #f4cc68;
@@ -42,9 +43,9 @@
   border: 0;
   border-left: 5px solid var(--home-gold);
   border-radius: 0.25rem 1.4rem 0.25rem 0.25rem;
-  background-color: var(--home-navy);
+  background-color: var(--home-hero-bg);
   box-shadow: 0 1.5rem 3.5rem rgb(12 32 56 / 20%);
-  color: #f4f8fc;
+  color: #000000;
 }
 
 .docs-hero__intro,
@@ -55,7 +56,7 @@
 
 .docs-hero__intro > p:first-child {
   margin-bottom: 1.15rem;
-  color: var(--home-light-blue);
+  color: #000000;
   font-size: 0.7rem;
   letter-spacing: 0.17em;
 }
@@ -63,7 +64,7 @@
 .docs-hero__intro h1 {
   max-width: 13ch;
   margin: 0;
-  color: #f4f8fc;
+  color: #000000;
   font-size: clamp(2.5rem, 5vw, 4.2rem);
   font-weight: 650;
   letter-spacing: -0.055em;
@@ -73,7 +74,7 @@
 .docs-hero__intro > p:nth-of-type(2) {
   max-width: 48ch;
   margin: 1.25rem 0 1rem;
-  color: #d4e4f2;
+  color: #000000;
   font-size: 1.02rem;
   line-height: 1.65;
 }
@@ -96,7 +97,7 @@
 
 .docs-hero__example > p:first-child {
   margin-bottom: 0.7rem;
-  color: #c8dff2;
+  color: #000000;
 }
 
 .docs-hero__example pre {

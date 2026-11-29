@@ -35,7 +35,7 @@ theme:
 
 extra_css:
   - assets/stylesheets/documentation.css
-  - assets/stylesheets/homepage-blue.css
+  - assets/stylesheets/homepage-contrast.css
 
 markdown_extensions:
   - attr_list
