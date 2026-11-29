@@ -1,28 +1,36 @@
 :root {
-  --home-forest: #12392f;
-  --home-forest-deep: #0c2b24;
-  --home-paper: #f5f2e9;
-  --home-amber: #e9b46b;
+  --home-navy: #153253;
+  --home-navy-deep: #0c2038;
+  --home-light-blue: #b8d7f0;
+  --home-panel: #edf5fc;
+  --home-panel-strong: #e2effa;
+  --home-paper: #f4f8fc;
+  --home-gold: #e9b847;
+  --home-gold-hover: #f4cc68;
 }
 
 [data-md-color-scheme="slate"] {
-  --home-forest: #112e27;
-  --home-forest-deep: #0a211c;
-  --home-paper: #e8eee7;
-  --home-amber: #efbd7c;
+  --home-navy: #132d4b;
+  --home-navy-deep: #091a2e;
+  --home-light-blue: #b9dcfa;
+  --home-panel: #1a2b3e;
+  --home-panel-strong: #20364d;
+  --home-paper: #edf4fa;
+  --home-gold: #efc257;
+  --home-gold-hover: #f6d47f;
 }
 
 .md-header,
 .md-tabs {
-  background-color: var(--home-forest-deep);
+  background-color: var(--home-navy-deep);
 }
 
 .md-main {
-  background-color: #fbfaf6;
+  background-color: #f5f9fe;
 }
 
 [data-md-color-scheme="slate"] .md-main {
-  background-color: #111a17;
+  background-color: #101923;
 }
 
 .docs-hero {
@@ -32,11 +40,11 @@
   margin: 1.5rem 0 4rem;
   padding: clamp(2rem, 5vw, 4.5rem);
   border: 0;
-  border-left: 5px solid var(--home-amber);
+  border-left: 5px solid var(--home-gold);
   border-radius: 0.25rem 1.4rem 0.25rem 0.25rem;
-  background-color: var(--home-forest);
-  box-shadow: 0 1.5rem 3.5rem rgb(12 43 36 / 20%);
-  color: #f4f3e9;
+  background-color: var(--home-navy);
+  box-shadow: 0 1.5rem 3.5rem rgb(12 32 56 / 20%);
+  color: #f4f8fc;
 }
 
 .docs-hero__intro,
@@ -47,7 +55,7 @@
 
 .docs-hero__intro > p:first-child {
   margin-bottom: 1.15rem;
-  color: var(--home-amber);
+  color: var(--home-light-blue);
   font-size: 0.7rem;
   letter-spacing: 0.17em;
 }
@@ -55,7 +63,7 @@
 .docs-hero__intro h1 {
   max-width: 13ch;
   margin: 0;
-  color: #f4f3e9;
+  color: #f4f8fc;
   font-size: clamp(2.5rem, 5vw, 4.2rem);
   font-weight: 650;
   letter-spacing: -0.055em;
@@ -65,33 +73,30 @@
 .docs-hero__intro > p:nth-of-type(2) {
   max-width: 48ch;
   margin: 1.25rem 0 1rem;
-  color: #d3e0d7;
+  color: #d4e4f2;
   font-size: 1.02rem;
   line-height: 1.65;
 }
 
-.docs-hero__intro .md-button {
+.md-typeset .md-button {
   margin: 0.5rem 0.45rem 0 0;
-  border: 1px solid rgb(244 243 233 / 42%);
+  border: 1px solid var(--home-gold);
+  background-color: var(--home-gold);
   border-radius: 0.25rem;
-  color: #f4f3e9;
+  color: var(--home-navy-deep);
+  font-weight: 650;
 }
 
-.docs-hero__intro .md-button--primary {
-  border-color: var(--home-amber);
-  background-color: var(--home-amber);
-  color: var(--home-forest-deep);
-}
-
-.docs-hero__intro .md-button:hover {
-  border-color: #f4d29e;
-  background-color: #f4d29e;
-  color: var(--home-forest-deep);
+.md-typeset .md-button:hover {
+  border-color: var(--home-gold-hover);
+  background-color: var(--home-gold-hover);
+  color: var(--home-navy-deep);
+  transform: translateY(-2px);
 }
 
 .docs-hero__example > p:first-child {
   margin-bottom: 0.7rem;
-  color: #c0d0c6;
+  color: #c8dff2;
 }
 
 .docs-hero__example pre {
@@ -103,8 +108,8 @@
 }
 
 .docs-hero__example pre::before {
-  border-bottom-color: #d9ded5;
-  color: #53665b;
+  border-bottom-color: #d8e3ee;
+  color: #435b74;
   content: "config.py  /  QUICK START";
   font-size: 0.65rem;
   font-weight: 600;
@@ -119,18 +124,18 @@
 .docs-capabilities > div {
   padding: 1.35rem 1.4rem 1.5rem;
   border: 1px solid var(--docs-line);
-  border-top: 3px solid var(--docs-accent);
+  border-top: 3px solid var(--home-light-blue);
   border-radius: 0.2rem 0.2rem 0.8rem 0.8rem;
-  background-color: var(--md-default-bg-color);
-  box-shadow: 0 0.7rem 1.8rem rgb(24 43 34 / 5%);
+  background-color: var(--home-panel);
+  box-shadow: 0 0.7rem 1.8rem rgb(21 50 83 / 7%);
 }
 
 .docs-capabilities > div:nth-child(2) {
-  border-top-color: var(--home-amber);
+  border-top-color: var(--home-gold);
 }
 
 .docs-capabilities > div:nth-child(3) {
-  border-top-color: #718b76;
+  border-top-color: #5e82a8;
 }
 
 .docs-capabilities > div::before {
@@ -160,9 +165,17 @@
   border-radius: 0.2rem 0.8rem 0.8rem;
 }
 
+.docs-paths > div:first-child {
+  background: var(--home-panel);
+}
+
+.docs-paths > div:last-child {
+  background: var(--home-panel-strong);
+}
+
 .md-typeset a:focus-visible,
 .md-typeset button:focus-visible {
-  outline-color: var(--home-amber);
+  outline-color: var(--home-light-blue);
 }
 
 @media (max-width: 760px) {
@@ -180,7 +193,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .docs-hero__intro .md-button {
+  .md-typeset .md-button {
     transition: none;
+    transform: none;
   }
 }

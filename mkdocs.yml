@@ -12,14 +12,14 @@ theme:
   name: material
   palette:
     - scheme: default
-      primary: teal
-      accent: teal
+      primary: blue
+      accent: light blue
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: teal
-      accent: teal
+      primary: blue
+      accent: light blue
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -35,7 +35,7 @@ theme:
 
 extra_css:
   - assets/stylesheets/documentation.css
-  - assets/stylesheets/homepage.css
+  - assets/stylesheets/homepage-blue.css
 
 markdown_extensions:
   - attr_list
