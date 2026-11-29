@@ -1,20 +1,13 @@
-# ConfigMate
-
-Configuration that fits your Python application.
-
-ConfigMate loads settings from environment variables and files, supports nested
-keys, and validates values without adding required runtime dependencies.
-
 <div class="docs-hero" markdown>
 
 <div class="docs-hero__intro" markdown>
 
 **PYTHON CONFIGURATION**
 
-## Keep application settings clear and predictable
+# Configuration that fits your Python application
 
-Start with a small API, then add typed defaults, validation, and environment
-overrides as your application needs them. Stellar Python applications can use
+Load settings from environment variables or files, work with nested keys, and
+validate values with a small Python API. Stellar applications can use
 `StellarConfig` to keep Horizon and Soroban RPC endpoints aligned with the
 selected network.
 

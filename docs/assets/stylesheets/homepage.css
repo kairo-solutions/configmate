@@ -1,0 +1,186 @@
+:root {
+  --home-forest: #12392f;
+  --home-forest-deep: #0c2b24;
+  --home-paper: #f5f2e9;
+  --home-amber: #e9b46b;
+}
+
+[data-md-color-scheme="slate"] {
+  --home-forest: #112e27;
+  --home-forest-deep: #0a211c;
+  --home-paper: #e8eee7;
+  --home-amber: #efbd7c;
+}
+
+.md-header,
+.md-tabs {
+  background-color: var(--home-forest-deep);
+}
+
+.md-main {
+  background-color: #fbfaf6;
+}
+
+[data-md-color-scheme="slate"] .md-main {
+  background-color: #111a17;
+}
+
+.docs-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(290px, 0.88fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  min-height: 25rem;
+  margin: 1.5rem 0 4rem;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border: 0;
+  border-left: 5px solid var(--home-amber);
+  border-radius: 0.25rem 1.4rem 0.25rem 0.25rem;
+  background-color: var(--home-forest);
+  box-shadow: 0 1.5rem 3.5rem rgb(12 43 36 / 20%);
+  color: #f4f3e9;
+}
+
+.docs-hero__intro,
+.docs-hero__example {
+  position: relative;
+  z-index: 1;
+}
+
+.docs-hero__intro > p:first-child {
+  margin-bottom: 1.15rem;
+  color: var(--home-amber);
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+}
+
+.docs-hero__intro h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: #f4f3e9;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+
+.docs-hero__intro > p:nth-of-type(2) {
+  max-width: 48ch;
+  margin: 1.25rem 0 1rem;
+  color: #d3e0d7;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.docs-hero__intro .md-button {
+  margin: 0.5rem 0.45rem 0 0;
+  border: 1px solid rgb(244 243 233 / 42%);
+  border-radius: 0.25rem;
+  color: #f4f3e9;
+}
+
+.docs-hero__intro .md-button--primary {
+  border-color: var(--home-amber);
+  background-color: var(--home-amber);
+  color: var(--home-forest-deep);
+}
+
+.docs-hero__intro .md-button:hover {
+  border-color: #f4d29e;
+  background-color: #f4d29e;
+  color: var(--home-forest-deep);
+}
+
+.docs-hero__example > p:first-child {
+  margin-bottom: 0.7rem;
+  color: #c0d0c6;
+}
+
+.docs-hero__example pre {
+  padding-top: 2.45rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 0.55rem;
+  background-color: var(--home-paper);
+  box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 24%);
+}
+
+.docs-hero__example pre::before {
+  border-bottom-color: #d9ded5;
+  color: #53665b;
+  content: "config.py  /  QUICK START";
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.docs-capabilities {
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.docs-capabilities > div {
+  padding: 1.35rem 1.4rem 1.5rem;
+  border: 1px solid var(--docs-line);
+  border-top: 3px solid var(--docs-accent);
+  border-radius: 0.2rem 0.2rem 0.8rem 0.8rem;
+  background-color: var(--md-default-bg-color);
+  box-shadow: 0 0.7rem 1.8rem rgb(24 43 34 / 5%);
+}
+
+.docs-capabilities > div:nth-child(2) {
+  border-top-color: var(--home-amber);
+}
+
+.docs-capabilities > div:nth-child(3) {
+  border-top-color: #718b76;
+}
+
+.docs-capabilities > div::before {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--docs-muted);
+  font-family: var(--md-code-font-family);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.docs-capabilities > div:nth-child(1)::before {
+  content: "01 / SOURCES";
+}
+
+.docs-capabilities > div:nth-child(2)::before {
+  content: "02 / STRUCTURE";
+}
+
+.docs-capabilities > div:nth-child(3)::before {
+  content: "03 / VALIDATION";
+}
+
+.docs-paths > div {
+  padding: 1.5rem 1.6rem;
+  border-radius: 0.2rem 0.8rem 0.8rem;
+}
+
+.md-typeset a:focus-visible,
+.md-typeset button:focus-visible {
+  outline-color: var(--home-amber);
+}
+
+@media (max-width: 760px) {
+  .docs-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin-top: 1rem;
+    padding: 1.6rem;
+  }
+
+  .docs-hero__intro h1 {
+    max-width: 15ch;
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-hero__intro .md-button {
+    transition: none;
+  }
+}
