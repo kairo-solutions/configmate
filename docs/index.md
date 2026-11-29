@@ -1,25 +1,58 @@
-<div class="docs-hero" markdown>
+<div class="docs-detail" markdown>
 
-<div class="docs-hero__intro" markdown>
+<div class="docs-detail__main" markdown>
 
-**PYTHON CONFIGURATION**
+<p class="docs-breadcrumb">PYTHON / CONFIGURATION / CONFIGMATE</p>
 
-# Configuration that fits your Python application
+# ConfigMate
 
-Load settings from environment variables or files, work with nested keys, and
-validate values with a small Python API. Stellar applications can use
-`StellarConfig` to keep Horizon and Soroban RPC endpoints aligned with the
-selected network.
+<p class="docs-byline">Maintained by <strong>Kairo Solutions</strong> <span aria-hidden="true">·</span> MIT licensed</p>
+
+<p class="docs-tagline">Configuration that fits your Python application.</p>
+
+<p class="docs-summary">Load settings from environment variables or files, work with nested keys, and validate values with a small Python API. Stellar applications can use <code>StellarConfig</code> to keep Horizon and Soroban RPC endpoints aligned with the selected network.</p>
 
 [Read the configuration guide](configuration/usage.md){ .md-button .md-button--primary }
-[Configure Stellar endpoints](configuration/stellar.md){ .md-button }
 [Browse the API](api/config.md){ .md-button }
+
+<div class="docs-facts">
+<span>Python 3.7+</span>
+<span>No required runtime dependencies</span>
+<span>MIT license</span>
+</div>
 
 </div>
 
-<div class="docs-hero__example" markdown>
+<aside class="docs-install-card" markdown>
 
-**A quick look**
+**GET STARTED**
+
+## Install ConfigMate
+
+```bash
+pip install kairo-configmate
+```
+
+The package uses the `kairo-configmate` name on PyPI.
+
+[Open the setup guide](configuration/usage.md){ .md-button .md-button--primary }
+
+</aside>
+</div>
+
+<div class="docs-quickstart" markdown>
+
+<div class="docs-quickstart__intro" markdown>
+
+**QUICK START**
+
+## A small API. Predictable settings.
+
+Set typed defaults, load environment overrides, then access values by key.
+
+</div>
+
+<div class="docs-quickstart__code" markdown>
 
 ```python
 from configmate import Config
@@ -33,7 +66,6 @@ if config.get("debug"):
 ```
 
 </div>
-
 </div>
 
 ## A practical configuration toolkit
@@ -100,16 +132,11 @@ Explore the public API and copy working examples into your project.
 
 </div>
 
-## Install
+## Package options
 
-The PyPI name `configmate` belongs to another project. Install this project
-from PyPI as `kairo-configmate`:
-
-```bash
-pip install kairo-configmate
-```
-
-For development from a source checkout, run `pip install .`.
+The PyPI name `configmate` belongs to another project, so install this project
+as `kairo-configmate`. For development from a source checkout, run
+`pip install .`.
 
 For YAML configuration files, install the optional extra:
 
@@ -117,6 +144,5 @@ For YAML configuration files, install the optional extra:
 pip install "kairo-configmate[yaml]"
 ```
 
-ConfigMate is maintained by **Kairo Solutions** and released under the MIT
-license. Contributions are welcome; see the
+Contributions are welcome; see the
 [contributor guide](about/contributing.md).
